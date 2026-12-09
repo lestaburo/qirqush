@@ -1,104 +1,75 @@
-# 🌤 Weather Service
+# Qirqush
 
-Телеграм-бот с утренними уведомлениями о погоде, прогнозом на неделю и
-автоматическими инсайтами («к вечеру дождь — возьми зонт», «завтра холоднее на 8°»).
+[English](README.md) | [Русский](README.ru.md)
 
-Данные — [Open-Meteo](https://open-meteo.com/) (без API-ключа).
+Qirqush is a weather assistant combining a Telegram bot, a Telegram Mini App, and a FastAPI backend. It delivers current conditions, 7-day forecasts, automatic weather insights, scheduled notifications in the user's local timezone, and an AI chat powered by [Open-Meteo](https://open-meteo.com/) data.
 
-## Возможности
+## Screenshots
 
-- 🌤 Погода сейчас и на 7 дней вперёд
-- ⏰ Утренняя сводка в удобное время (в таймзоне города пользователя)
-- 💡 Автоматические инсайты: смена погоды, резкие перепады, усиление ветра, UV
-- 🏙 Разовые запросы по любому городу + сохранённый город по умолчанию
-- 🎛 Инлайн-меню прямо в чате
+![Telegram start screen](docs/screenshots/qirqush-telegram-start-mobile.png)
+![Telegram welcome screen](docs/screenshots/qirqush-telegram-welcome-mobile.png)
+![Telegram scheduled notification](docs/screenshots/qirqush-telegram-notification-mobile.png)
+![Telegram AI chat](docs/screenshots/qirqush-telegram-ai-mobile.png)
+![Mini App today view](docs/screenshots/qirqush-miniapp-today-mobile.png)
+![Mini App week view](docs/screenshots/qirqush-miniapp-week-mobile.png)
 
+## Key Features
 
+The service provides current weather and 7-day forecasts, morning and scheduled notifications tailored to the user's city timezone, and automatic insights such as upcoming rain, sharp temperature drops, wind gusts, or UV alerts. Users can check any city on demand, keep a default city, use inline controls in Telegram, open the Mini App for today and weekly views, or ask questions in the AI chat.
 
-![Главное меню](docs/screenshots/menu.png)
-![Утренняя сводка](docs/screenshots/forecast.png)
+## Tech Stack
 
-## Стек
+The project is built on Python 3.14 with FastAPI for the backend API and Aiogram 3 for the Telegram bot, paired with a Telegram Mini App frontend. Persistence and background jobs rely on PostgreSQL with SQLAlchemy async and Alembic migrations, APScheduler for scheduled deliveries, and `uv` for dependency management, while code quality and tests are handled with Ruff and `pytest` and packaged with Docker Compose.
 
-- **Python 3.13+** — язык
-- **aiogram 3** — Telegram Bot API
-- **SQLAlchemy 2 (async)** + **asyncpg** — работа с БД
-- **PostgreSQL 16** — хранилище
-- **Alembic** — миграции
-- **APScheduler** — per-user cron-задачи для уведомлений
-- **httpx** — запросы к Open-Meteo
-- **uv** — управление зависимостями
-- **Docker + Docker Compose** — запуск одной командой
+## Architecture
 
-## Архитектура
+The codebase separates domain logic from delivery and storage layers. `core/` holds weather fetching, geocoding, formatting, insights, outfit logic, and localization without depending on Telegram or the database. `api/` exposes FastAPI endpoints and Telegram authentication, `bot/` implements handlers, FSM states, keyboards, and the scheduler, `db/` manages async models and CRUD operations, `migrations/` stores Alembic migrations, `ai/` provides the assistant agent and tools, and `miniapp/` contains the web interface.
 
-```
-core/    — бизнес-логика: погода, формат, инсайты (не зависит от ботов и БД)
-db/      — модели и CRUD
-bot/     — Telegram-бот: хендлеры, клавиатуры, FSM, планировщик
-```
+## Quick Start
 
-Ядро (`core/`) не знает ни про Telegram, ни про БД. Его можно
-переиспользовать в CLI, веб-API или десктоп-виджете — поменяется только
-слой доставки.
+### Docker Compose
 
-## Быстрый старт
-
-### Через Docker (рекомендуется)
+Clone the repository, create your `.env` file from `.env.example`, fill in `BOT_TOKEN` and required settings, and start the stack with Docker Compose:
 
 ```bash
-git clone git@gitlab.com:lestaburo/weather-service.git
-cd weather-service
-
+git clone git@github.com:lestaburo/qirqush.git
+cd qirqush
 cp .env.example .env
-# открой .env и вставь BOT_TOKEN из @BotFather
-
 docker compose up -d --build
 docker compose logs -f bot
 ```
 
-### Локально
+### Local Development
 
-Нужен Python 3.13+, [uv](https://docs.astral.sh/uv/) и PostgreSQL.
+With Python 3.14, `uv`, and PostgreSQL installed, sync dependencies, prepare the database, apply Alembic migrations, and run the bot or API:
 
 ```bash
 uv sync
-
-# создай БД и пользователя
-sudo -u postgres psql -c "CREATE USER weather WITH PASSWORD 'weather';"
-sudo -u postgres psql -c "CREATE DATABASE weather_db OWNER weather;"
-
 cp .env.example .env
-# отредактируй .env — BOT_TOKEN и DATABASE_URL
-
 uv run alembic upgrade head
 uv run python -m bot.main
 ```
 
-## Переменные окружения
+## Environment Variables
 
-| Переменная | Описание |
-|---|---|
-| `BOT_TOKEN` | Токен бота из [@BotFather](https://t.me/BotFather) |
-| `DATABASE_URL` | Строка подключения, формат `postgresql+asyncpg://user:pass@host:port/db` |
+Configure `BOT_TOKEN` from `@BotFather`, `DATABASE_URL` in `postgresql+asyncpg://user:pass@host:port/db` format, and any additional API or Mini App variables defined in `.env.example`.
 
-## Разработка
+## Development Checks
+
+Run Ruff for linting and formatting, `pytest` for unit tests, and Alembic for database schema changes:
 
 ```bash
-uv run ruff check .                                   # линтер
-uv run ruff format .                                  # форматтер
-uv run pytest                                         # тесты
-uv run alembic revision --autogenerate -m "message"   # новая миграция
-uv run alembic upgrade head                           # применить миграции
+uv run ruff check .
+uv run ruff format .
+uv run pytest
+uv run alembic revision --autogenerate -m "message"
+uv run alembic upgrade head
 ```
 
 ## Roadmap
 
-- [ ] Telegram Mini App с графиками температуры
-- [ ] Несколько городов на пользователя
-- [ ] Еженедельный дайджест по воскресеньям
-- [ ] Тесты + CI на GitLab
+Telegram Mini App views, FastAPI backend endpoints, AI chat, and unit tests with Ruff and `pytest` are already in place. Next steps include expanding multi-city support per user, adding a weekly Sunday digest, refining code decomposition across larger modules, and setting up automated CI checks on GitHub.
 
-## Лицензия
+## License
 
 MIT

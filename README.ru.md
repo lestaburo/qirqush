@@ -4,15 +4,6 @@
 
 Qirqush — погодный ассистент, объединяющий Telegram-бота, Telegram Mini App и бэкенд на FastAPI. Сервис показывает текущую погоду, прогноз на 7 дней, автоматические погодные инсайты, уведомления по расписанию в таймзоне города пользователя и AI-чат на базе данных [Open-Meteo](https://open-meteo.com/).
 
-## Скриншоты
-
-![Старт в Telegram](docs/screenshots/qirqush-telegram-start-mobile.png)
-![Приветственный экран в Telegram](docs/screenshots/qirqush-telegram-welcome-mobile.png)
-![Уведомление в Telegram](docs/screenshots/qirqush-telegram-notification-mobile.png)
-![AI-чат в Telegram](docs/screenshots/qirqush-telegram-ai-mobile.png)
-![Mini App — сегодня](docs/screenshots/qirqush-miniapp-today-mobile.png)
-![Mini App — неделя](docs/screenshots/qirqush-miniapp-week-mobile.png)
-
 ## Возможности
 
 Сервис отдаёт погоду сейчас и прогноз на неделю вперёд, отправляет сводки в выбранное время с учётом таймзоны города и формирует автоматические инсайты вроде грядущего дождя, резких перепадов температуры, усиления ветра или высокого UV. Пользователь может запросить погоду по любому городу, сохранить город по умолчанию, управлять ботом через инлайн-меню, открывать Mini App с экранами на сегодня и на неделю и общаться с AI-ассистентом.
@@ -69,6 +60,12 @@ uv run alembic upgrade head
 ## Roadmap
 
 Telegram Mini App, API на FastAPI, AI-чат, миграции и базовые тесты на `pytest` с проверкой через Ruff уже реализованы. В ближайших планах — поддержка нескольких городов для одного пользователя, еженедельный воскресный дайджест, декомпозиция крупных модулей на небольшие функции и настройка CI-проверок на GitHub.
+
+## Скриншоты
+
+![Приветственный экран в Telegram](docs/screenshots/qirqush-telegram-welcome-mobile.png)
+![AI-чат в Telegram](docs/screenshots/qirqush-telegram-ai-mobile.png)
+![Mini App — сегодня](docs/screenshots/qirqush-miniapp-today-mobile.png)
 
 ## Лицензия
 

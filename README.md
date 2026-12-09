@@ -4,15 +4,6 @@
 
 Qirqush is a weather assistant combining a Telegram bot, a Telegram Mini App, and a FastAPI backend. It delivers current conditions, 7-day forecasts, automatic weather insights, scheduled notifications in the user's local timezone, and an AI chat powered by [Open-Meteo](https://open-meteo.com/) data.
 
-## Screenshots
-
-![Telegram start screen](docs/screenshots/qirqush-telegram-start-mobile.png)
-![Telegram welcome screen](docs/screenshots/qirqush-telegram-welcome-mobile.png)
-![Telegram scheduled notification](docs/screenshots/qirqush-telegram-notification-mobile.png)
-![Telegram AI chat](docs/screenshots/qirqush-telegram-ai-mobile.png)
-![Mini App today view](docs/screenshots/qirqush-miniapp-today-mobile.png)
-![Mini App week view](docs/screenshots/qirqush-miniapp-week-mobile.png)
-
 ## Key Features
 
 The service provides current weather and 7-day forecasts, morning and scheduled notifications tailored to the user's city timezone, and automatic insights such as upcoming rain, sharp temperature drops, wind gusts, or UV alerts. Users can check any city on demand, keep a default city, use inline controls in Telegram, open the Mini App for today and weekly views, or ask questions in the AI chat.
@@ -69,6 +60,12 @@ uv run alembic upgrade head
 ## Roadmap
 
 Telegram Mini App views, FastAPI backend endpoints, AI chat, and unit tests with Ruff and `pytest` are already in place. Next steps include expanding multi-city support per user, adding a weekly Sunday digest, refining code decomposition across larger modules, and setting up automated CI checks on GitHub.
+
+## Screenshots
+
+![Telegram welcome screen](docs/screenshots/qirqush-telegram-welcome-mobile.png)
+![Telegram AI chat](docs/screenshots/qirqush-telegram-ai-mobile.png)
+![Mini App today view](docs/screenshots/qirqush-miniapp-today-mobile.png)
 
 ## License
 

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "lestaburo", email = "stepan.workin@gmail.com" }
+    { name = "lestaburo", email = "stapan.workin@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-weather-service = "weather_service:main"
+weather-service = "qirqush:main"
 
 [build-system]
 requires = ["uv_build>=0.12.13,<0.13.0"]
